@@ -1,0 +1,272 @@
+/* --- Body & Container --- */
+body {
+background-color: #180f12;
+  margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+/* Pulsing cursor glow effect */
+@keyframes cursorGlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+
+.cursor-glow {
+  position: fixed;
+  pointer-events: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(136, 136, 136, 0.6), rgba(136, 136, 136, 0));
+  box-shadow: 0 0 20px rgba(136, 136, 136, 0.5);
+  animation: cursorGlow 1.5s ease-in-out infinite;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+#game-container {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 10px;
+    max-height: 500px;
+    background:#121215;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+/* --- Title --- */
+#game-container h1 {
+    margin-bottom: 50px;
+    font-size: 0;
+    color: #444;
+}
+
+/* --- Story container --- */
+#storyHouse {
+    max-height: 400px;          /* scrollable if story is long */
+    overflow-y: auto;
+    padding: 15px;
+      background-color: #121215;
+    text-align: left;
+    line-height: 1.6;
+    font-size: 1.1rem;
+    width: 100%;                /* span full width of parent */
+    max-width: 900px;           /* prevents it from stretching too far on large screens */
+    margin: 0 auto;             /* center container horizontally */
+    box-sizing: border-box;     /* include padding in width */
+    word-wrap: break-word;      /* wrap long words */
+    overflow-wrap: break-word;  /* safety for very long strings */
+    white-space: pre-wrap;      /* keeps original line breaks from passage */
+    hyphens: auto;              /* optional: adds hyphenation for very long words */
+    font-family: "Ubuntu", serif;
+    
+}
+
+
+/* --- Quiz container --- */
+#quizHouse {
+    max-height: 1070px;         /* scrollable if quiz is long */
+    overflow-y: auto;
+    padding: 15px;
+    border-radius: 10px;
+    background-color: #fafafa;
+    text-align: left;
+    margin-top: 120px;           /* space below story/scoreboard */
+    width: 100%;                 /* match story width */
+    box-sizing: border-box;
+    border: 2px solid #444;
+}
+
+/* --- Each question block --- */
+#quizContainer .questionBlock {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #372828;
+    border-radius: 8px;
+}
+
+.questionBlock h3 {
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+/* --- Quiz choice buttons - Glassmorphism --- */
+.choiceButton {
+    margin: 5px 5px 5px 0;
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.choiceButton:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* --- Typing area --- */
+#typingArea {
+    width: 100%;
+    height: 120px;
+    padding: 12px;
+    font-size: 1rem;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    outline: none;
+    resize: none;
+    transition: border 0.3s ease;
+}
+
+#typingArea:focus {
+    border-color: #6c63ff;
+}
+
+/* --- Result area --- */
+#result {
+    font-size: 1rem;
+    margin-top: 10px;
+    color: #555;
+}
+
+
+.spacer {
+    height: 500px;  /* this is the extra scroll space */
+}
+
+#submitQuiz {
+    padding: 10px 24px;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+#submitQuiz:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* final score pop up ---------------------------------------------------*/
+
+/* Popup overlay */
+.popup {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  animation: fadeIn 0.3s ease;
+}
+
+/* Popup box */
+.popup-content {
+  background: #fff;
+  margin: 15% auto;
+  padding: 20px;
+
+  border-radius: 12px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    font-family: "IM Fell DW Pica", serif;
+  animation: slideDown 0.3s ease;
+}
+
+/* Close button */
+.popup-close {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; } 
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+
+/* ------------------------------------------------------------*/
+
+.choiceButton.selectedBtn {
+  background-color: #cce5ff;
+  border: 2px solid #3399ff;
+}
+
+#startTypestory {
+  font-size: 18px;
+  padding: 10px 20px;
+  border: none;
+  background: #ffc0cb;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+#startTypestory:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#storyHouse {
+  margin-top: 20px;
+  background-color: #121215;
+}
+#storyHouse span {
+  font-size: 18px;
+  padding: 0 1px;
+
+}
+
+.correct {
+  color: #567551; /* green */
+}
+
+.incorrect {
+  color: #802b25; /* red */
+}
+
+.currentChar {
+  text-decoration: underline; /* optional highlight for next char */
+}
+.currentChar {
+  border-left: 2px solid #727070;
+  animation: blink 1s step-start infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { border-color: black; }
+  25%, 75% { border-color: transparent; }
+}
+.mistake1,
+.cpm1 {
+  display: none; /* hide them */
+}
+
+#quizHouse {
+  display: none;
+}
