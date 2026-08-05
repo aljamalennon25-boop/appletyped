@@ -1,0 +1,1171 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%; /* make the body fill the screen */
+}
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  background: url("../assets/homedoodle2.png") no-repeat center top;
+  background-size: 100% 100%; /* stretch to fill perfectly */
+  font-family: Arial, sans-serif;
+}
+
+#mainTitle,
+#mainTitle::before,
+#mainTitle::after {
+  pointer-events: none;
+}
+
+/* Start Button */
+#startButton {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 16px 40px;
+  font-family: "IM Fell DW Pica", serif;
+  font-size: 2rem;
+  text-align: center;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  z-index: 9999;
+  line-height: 1.2;
+  background-color: #e0b4a9;
+  color: #fff492;
+}
+
+/* Start Button 2 */
+#startButton2 {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 16px 40px;
+  font-family: "IM Fell DW Pica", serif;
+  font-size: 2rem;
+  text-align: center;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  z-index: 9999;
+  line-height: 1.2;
+  background-color: #9f9eb8;
+  color: #ff447f;
+
+  /* initial glow */
+  /* box-shadow: 
+        0 0 10px #827ec1,
+        0 0 20px #bcb5b5,
+        0 0 30px #645295;
+
+    text-shadow: 
+        0 0 5px #c1c1c1,
+        0 0 10px #c0c0c0,
+        0 0 15px #dcdcdc,
+        0 0 20px #eee;
+ /*
+    /* copy transition from #startButton */
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.2s ease,
+    text-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+/* Subtext for both buttons */
+#startButton .button-desc,
+#startButton2 .button-desc {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.2;
+  margin-top: 4px;
+}
+
+#startButton2:hover {
+  color: #ff447f; /* text color on hover */
+  transform: translateX(-50%) scale(1.05); /* pop effect, keep centered */
+  background-color: #171717; /* dark hover */
+
+  /* smooth glowing text effect */
+
+  /* transition only once for smoothness */
+  transition:
+    transform 0.2s ease,
+    text-shadow 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+#desc2 {
+  font-size: 1rem;
+  font-family: "Times New Roman", Times, serif;
+  margin: 0;
+  color: #ff447f;
+}
+
+/* Hide palette popup by default */
+#palettePopup {
+  display: none; /* stays hidden until .show is added */
+  position: absolute; /* float under your Palette button */
+  top: 50px; /* adjust as needed */
+  left: 20px;
+  background: transparent; /* <- no white box */
+  border: none; /* remove default borders */
+  box-shadow: none; /* no shadow if unwanted */
+  padding: 0; /* no padding if you want it flat */
+}
+
+/* Show only when JS adds .show */
+#palettePopup.show {
+  display: block;
+}
+
+/* Hide sub-button groups by default */
+.sub-buttons {
+  display: none;
+  margin-left: 20px; /* indent nicely */
+}
+#paletteBtn {
+  background-color: #d5cfc0; /* yellowish base */
+  color: #ffffff; /* base text color */
+  border: none;
+  border-radius: 10px;
+  padding: 12px 32px;
+  font-size: 24px;
+  cursor: pointer;
+  font-family: "IM Fell DW Pica", serif;
+
+  /* yellow glow for button background */
+  box-shadow:
+    0 0 10px #9aadc8,
+    0 0 20px #87c9e8,
+    0 0 30px #a3c9ce;
+
+  /* silver glow for text */
+  /* text-shadow: 
+    0 0 5px #fff,
+    0 0 10px #c0c0c0,
+    0 0 15px #dcdcdc,
+    0 0 20px #eee; */
+
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.2s ease,
+    text-shadow 0.3s ease;
+}
+
+#paletteBtn:hover {
+  box-shadow:
+    0 0 15px #e4af32,
+    0 0 30px #85c9e1,
+    0 0 45px #87b9e1;
+
+  /* intensify text glow on hover */
+  transform: scale(1.05); /* optional hover pop */
+}
+
+#paletteBtn {
+  position: fixed; /* stays in place on scroll */
+  top: 200px; /* distance from top of page */
+  left: 40px; /* distance from left edge */
+}
+
+#mainTitle {
+  position: absolute;
+  top: 15%;
+  left: auto;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  font-size: 5rem;
+  text-align: center;
+  width: 100%;
+  color: #ffffff;
+  font-family: "IM Fell DW Pica", serif;
+  z-index: 10;
+  /*text-shadow: 
+        0 0 5px #dbcfc9,
+        0 0 10px #dbcfc9,
+        0 0 15px #dbcfc9,
+        0 0 25px #dbcfc9;*/
+}
+
+.maintitle-text-container {
+  position: relative;
+  overflow: hidden;
+}
+
+#startButton {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  font-size: 3rem;
+  text-align: center;
+  width: auto;
+  padding: 16px 48px;
+  color: #fff492;
+  font-family: "IM Fell DW Pica", serif;
+  z-index: 9999;
+
+  background-color: #e0b4a9; /* now pinkish base */
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+
+  /* pink glow for button */
+
+  /* silver glow for text 
+    text-shadow: 
+        0 0 5px #fff,
+        0 0 10px #c0c0c0,
+        0 0 15px #dcdcdc,
+        0 0 20px #eee;
+*/
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.2s ease,
+    text-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+#startButton:hover {
+  transform: translate(-50%, -50%) scale(1.05); /* pop effect on hover */
+  background-color: #dfc095; /* original yellowish hover */
+}
+
+.group {
+  position: relative; /* for absolute positioning of sub-buttons */
+  display: inline-block; /* so they don't stack vertically */
+}
+
+.sub-btn-group {
+  display: none;
+  position: absolute;
+  left: 100%; /* appears to the right of main button */
+  gap: 8px; /* spacing between sub-buttons */
+  flex-direction: row; /* horizontal row */
+}
+
+#pastel {
+  padding: 9px 18px;
+  top: 220px;
+  left: 100px;
+  position: absolute;
+  background-color: #e4c8e0;
+  border: 0;
+  font-size: 10px;
+  border-radius: 10%;
+  font-family:
+    "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
+    Arial, sans-serif;
+  box-shadow:
+    0 0 10px #afafaf,
+    0 0 20px #a4a4a4,
+    0 0 30px #ff0095;
+
+  /* silver glow for text */
+  /* text-shadow: 
+        0 0 5px #fff,
+        0 0 10px #c0c0c0,
+        0 0 15px #dcdcdc,
+        0 0 20px #eee; */
+}
+
+#pastel-green {
+  top: 240px;
+  left: 170px;
+  position: absolute;
+  border-radius: 50%;
+  border: none;
+  width: 23px;
+  height: 23px;
+  background-color: #a9f6b4;
+}
+
+#pastel-beige {
+  top: 240px;
+  left: 245px;
+  position: absolute;
+  border-radius: 50%;
+  border: none;
+  width: 23px;
+  height: 23px;
+  background-color: #baaea4;
+}
+
+#pastel-pink {
+  top: 240px;
+  left: 208px;
+  position: absolute;
+  border-radius: 50%;
+  border: none;
+  width: 23px;
+  height: 23px;
+  background-color: #f1d4df;
+}
+/* Dark Button */
+#dark {
+  padding: 9px 18px;
+  top: 30px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  left: 100px;
+  border-radius: 10%;
+
+  position: absolute;
+  background-color: #303030;
+  border: 0;
+  color: #cdcdcd;
+  /* box-shadow: 
+        0 0 10px #bbbbbb,
+        0 0 20px #6b6b6b,
+        0 0 30px #2d2a47; */
+}
+
+/* Dark sub-buttons */
+#dark-maroon {
+  top: 58px; /* slightly lower than main button */
+  left: 190px; /* horizontally spaced */
+  position: absolute;
+  border-radius: 50%;
+  border: none;
+  width: 23px;
+  height: 23px;
+  background-color: #4f0c0c; /* placeholder */
+}
+
+#dark-dblue {
+  top: 58px;
+  left: 225px;
+  position: absolute;
+  border-radius: 50%;
+  border: none;
+  width: 23px;
+  height: 23px;
+  background-color: #23345d; /* placeholder */
+}
+
+#dark-defaultb {
+  top: 58px;
+  left: 260px;
+  position: absolute;
+  border-radius: 50%;
+  border: none;
+  width: 23px;
+  height: 23px;
+  background-color: #1d1d1d; /* placeholder */
+}
+
+/* Light Button */
+#light {
+  padding: 9px 18px;
+  top: 130px;
+  border-radius: 10%;
+  left: 180px;
+  background-color: white;
+  position: absolute;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  border: 0;
+  box-shadow:
+    0 0 10px #b5a298,
+    0 0 20px #cfc9b5,
+    0 0 30px #79fbff;
+
+  /* silver glow for text */
+  /*text-shadow: 
+        0 0 5px #ffc7e0,
+        0 0 10px #f0dcc7,
+        0 0 15px #dcdcdc,
+        0 0 20px #fbb6b6;*/
+}
+
+/* Light sub-buttons */
+#light-bblue {
+  top: 160px;
+  left: 270px;
+  position: absolute;
+  border-radius: 50%;
+  border: none;
+  width: 23px;
+  height: 23px;
+  background-color: #add8e6; /* placeholder */
+}
+
+#light-purple {
+  top: 150px;
+  left: 305px;
+  position: absolute;
+  border-radius: 50%;
+  border: none;
+  width: 23px;
+  height: 23px;
+  background-color: #d29ef4; /* placeholder */
+}
+
+#light-turq {
+  top: 160px;
+  left: 340px;
+  position: absolute;
+  border-radius: 50%;
+  border: none;
+  width: 23px;
+  height: 23px;
+  background-color: #09c8b5; /* placeholder */
+}
+/* Pastel Button Hover Effect */
+#pastel:hover {
+  transform: scale(1.05); /* pop effect */
+  box-shadow:
+    0 0 15px #adadad,
+    0 0 30px #b5c4ad,
+    0 0 45px #d3a7a7;
+  text-shadow:
+    0 0 10px #fff,
+    0 0 20px #c0c0c0,
+    0 0 30px #dcdcdc,
+    0 0 40px #eee;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Dark Button Hover Effect */
+#dark:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 15px #bbbbbb,
+    0 0 30px #6b6b6b,
+    0 0 45px #2d2a47;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Light Button Hover Effect */
+#light:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 15px #b5a298,
+    0 0 30px #cfc9b5,
+    0 0 45px #d278ff;
+  text-shadow:
+    0 0 10px #ffc7e0,
+    0 0 20px #f0dcc7,
+    0 0 30px #dcdcdc,
+    0 0 40px #fbb6b6;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Ghost float animation for main buttons */
+@keyframes ghostFloat {
+  0% {
+    transform: translate(0px, 0px);
+  }
+  25% {
+    transform: translate(2px, -2px);
+  } /* northeast */
+  50% {
+    transform: translate(0px, 2px);
+  } /* south */
+  75% {
+    transform: translate(2px, -2px);
+  } /* northwest */
+  100% {
+    transform: translate(0px, 0px);
+  } /* back to center */
+}
+
+/* Apply to main buttons */
+#pastel,
+#dark,
+#light {
+  animation: ghostFloat 3s ease-in-out infinite;
+}
+
+#pastel-green,
+#pastel-beige,
+#pastel-pink,
+#dark-maroon,
+#dark-dblue,
+#dark-defaultb,
+#light-bblue,
+#light-purple,
+#light-turq {
+  animation: ghostFloat 1.5s ease-in-out infinite; /* faster */
+  transform-origin: center;
+}
+
+.sub-btn {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  border: none;
+  position: absolute;
+  animation: ghostFloat 1.5s ease-in-out infinite;
+  transition:
+    transform 0.2s cubic-bezier(0.4, 0.2, 0.2, 1),
+    box-shadow 0.3s ease;
+  will-change: transform;
+  z-index: 10; /* make sure it’s above container */
+}
+
+/* Individual hover effect */
+.sub-btn:hover {
+  transform: translateY(-40px) scale(1.15); /* move up and slightly bigger */
+  box-shadow:
+    0 0 25px #fff,
+    0 0 40px #c0c0c0,
+    0 0 60px #dcdcdc; /* stronger glow */
+  z-index: 20; /* bring hovered button above others */
+}
+
+/* Base floating animation for all sub-buttons */
+.sub-btn {
+  animation: ghostFloat 3s ease-in-out infinite;
+  transition: box-shadow 0.3s ease;
+}
+
+/* Keyframes for base float */
+@keyframes ghostFloat {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(2px, -2px);
+  }
+  50% {
+    transform: translate(-2px, 2px);
+  }
+  75% {
+    transform: translate(2px, 2px);
+  }
+}
+
+/* --- Pastel Sub-buttons Hover --- */
+#pastel-green:hover {
+  animation: ghostHoverPastelGreen 1.5s ease-in-out infinite;
+  box-shadow:
+    0 0 15px #fff,
+    0 0 25px #c0c0c0,
+    0 0 35px #dcdcdc;
+}
+#pastel-beige:hover {
+  animation: ghostHoverPastelBeige 1.5s ease-in-out infinite;
+  box-shadow:
+    0 0 15px #fff,
+    0 0 25px #c0c0c0,
+    0 0 35px #dcdcdc;
+}
+#pastel-pink:hover {
+  animation: ghostHoverPastelPink 1.5s ease-in-out infinite;
+  box-shadow:
+    0 0 15px #fff,
+    0 0 25px #c0c0c0,
+    0 0 35px #dcdcdc;
+}
+
+/* --- Dark Sub-buttons Hover --- */
+#dark-maroon:hover {
+  animation: ghostHoverDarkMaroon 1.5s ease-in-out infinite;
+  box-shadow:
+    0 0 15px #fff,
+    0 0 25px #c0c0c0,
+    0 0 35px #dcdcdc;
+}
+#dark-dblue:hover {
+  animation: ghostHoverDarkDblue 1.5s ease-in-out infinite;
+  box-shadow:
+    0 0 15px #fff,
+    0 0 25px #c0c0c0,
+    0 0 35px #dcdcdc;
+}
+#dark-defaultb:hover {
+  animation: ghostHoverDarkDefaultb 1.5s ease-in-out infinite;
+  box-shadow:
+    0 0 15px #fff,
+    0 0 25px #c0c0c0,
+    0 0 35px #dcdcdc;
+}
+
+/* --- Light Sub-buttons Hover --- */
+#light-bblue:hover {
+  animation: ghostHoverLightBblue 1.5s ease-in-out infinite;
+  box-shadow:
+    0 0 15px #fff,
+    0 0 25px #c0c0c0,
+    0 0 35px #dcdcdc;
+}
+#light-purple:hover {
+  animation: ghostHoverLightPurple 1.5s ease-in-out infinite;
+  box-shadow:
+    0 0 15px #fff,
+    0 0 25px #c0c0c0,
+    0 0 35px #dcdcdc;
+}
+#light-turq:hover {
+  animation: ghostHoverLightTurq 1.5s ease-in-out infinite;
+  box-shadow:
+    0 0 15px #fff,
+    0 0 25px #c0c0c0,
+    0 0 35px #dcdcdc;
+}
+
+/* --- Hover Keyframes --- */
+/* Pastel */
+@keyframes ghostHoverPastelGreen {
+  0%,
+  100% {
+    transform: translate(0, -8px);
+  }
+  25% {
+    transform: translate(2px, -10px);
+  }
+  50% {
+    transform: translate(-2px, -6px);
+  }
+  75% {
+    transform: translate(2px, -6px);
+  }
+}
+@keyframes ghostHoverPastelBeige {
+  0%,
+  100% {
+    transform: translate(0, -8px);
+  }
+  25% {
+    transform: translate(2px, -11px);
+  }
+  50% {
+    transform: translate(-2px, -7px);
+  }
+  75% {
+    transform: translate(2px, -6px);
+  }
+}
+@keyframes ghostHoverPastelPink {
+  0%,
+  100% {
+    transform: translate(0, -8px);
+  }
+  25% {
+    transform: translate(2px, -12px);
+  }
+  50% {
+    transform: translate(-2px, -7px);
+  }
+  75% {
+    transform: translate(2px, -6px);
+  }
+}
+
+/* Dark */
+@keyframes ghostHoverDarkMaroon {
+  0%,
+  100% {
+    transform: translate(0, -8px);
+  }
+  25% {
+    transform: translate(2px, -10px);
+  }
+  50% {
+    transform: translate(-2px, -6px);
+  }
+  75% {
+    transform: translate(2px, -6px);
+  }
+}
+@keyframes ghostHoverDarkDblue {
+  0%,
+  100% {
+    transform: translate(0, -8px);
+  }
+  25% {
+    transform: translate(2px, -11px);
+  }
+  50% {
+    transform: translate(-2px, -7px);
+  }
+  75% {
+    transform: translate(2px, -6px);
+  }
+}
+@keyframes ghostHoverDarkDefaultb {
+  0%,
+  100% {
+    transform: translate(0, -8px);
+  }
+  25% {
+    transform: translate(2px, -12px);
+  }
+  50% {
+    transform: translate(-2px, -7px);
+  }
+  75% {
+    transform: translate(2px, -6px);
+  }
+}
+
+/* Light */
+@keyframes ghostHoverLightBblue {
+  0%,
+  100% {
+    transform: translate(0, -8px);
+  }
+  25% {
+    transform: translate(2px, -10px);
+  }
+  50% {
+    transform: translate(-2px, -6px);
+  }
+  75% {
+    transform: translate(2px, -6px);
+  }
+}
+@keyframes ghostHoverLightPurple {
+  0%,
+  100% {
+    transform: translate(0, -8px);
+  }
+  25% {
+    transform: translate(2px, -11px);
+  }
+  50% {
+    transform: translate(-2px, -7px);
+  }
+  75% {
+    transform: translate(2px, -6px);
+  }
+}
+@keyframes ghostHoverLightTurq {
+  0%,
+  100% {
+    transform: translate(0, -8px);
+  }
+  25% {
+    transform: translate(2px, -12px);
+  }
+  50% {
+    transform: translate(-2px, -7px);
+  }
+  75% {
+    transform: translate(2px, -6px);
+  }
+}
+
+/* Difficuly levels design */
+
+/* <button id="easylvl" class="lvleasy">EASY</button>
+<button id="hardlvl" class="lvlhard">HARD</button>
+<button id="normallvl" class="lvlnorm">NORMAL</button> */
+
+#easylvl {
+  position: absolute;
+  top: 640px;
+  left: 450px;
+  padding: 12px 32px;
+  font-size: 1.1rem;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  border-radius: 12px;
+  border: 0;
+  color: #61ff45;
+}
+
+#normallvl {
+  position: absolute;
+  top: 640px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 32px;
+  font-size: 1.1rem;
+  font-family: "Manufacturing Consent", "IM Fell DW Pica", serif;
+  border-radius: 12px;
+  border: 0;
+  color: #fdcb6f;
+}
+
+#hardlvl {
+  position: absolute;
+  top: 640px;
+  right: 450px;
+  padding: 12px 32px;
+  font-size: 1.1rem;
+  font-family: "Manufacturing Consent", "IM Fell DW Pica", serif;
+  border-radius: 12px;
+  border: 0;
+  color: #f96868;
+}
+
+#easylvl,
+#hardlvl,
+#normallvl {
+  font-family: "Manufacturing Consent", "IM Fell DW Pica", serif;
+}
+
+#englishbtn,
+#filipinobtn {
+  position: absolute;
+  font-family: "IM Fell DW Pica", serif;
+}
+
+#filipinobtn {
+  position: absolute;
+  font-family: "IM Fell DW Pica", serif;
+  top: 250px;
+  right: 200px;
+  margin-left: 10px;
+  padding: 12px 24px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background-color: #f0f0f0;
+  color: #333;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.2s ease;
+}
+
+#englishbtn {
+  position: absolute;
+  top: 250px;
+  right: 80px;
+  margin-left: 10px;
+  padding: 12px 24px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background-color: #f0f0f0;
+  color: #333;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.2s ease;
+}
+
+#filipinobtn:hover,
+#filipinobtn.selected {
+  transform: scale(1.2); /* bigger pop */
+  box-shadow:
+    0 0 20px #5c5b5b,
+    0 0 40px #3c3c3c,
+    0 0 60px #111010;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.2s ease;
+}
+
+#englishbtn:hover,
+#englishbtn.selected {
+  transform: scale(1.2); /* bigger pop */
+  box-shadow:
+    0 0 20px #5c5b5b,
+    0 0 40px #3c3c3c,
+    0 0 60px #111010;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.2s ease;
+}
+
+/* Easy button */
+#easylvl:hover,
+#easylvl.selected {
+  transform: scale(1.3);
+  background-color: #a0bca7;
+
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.2s ease,
+    text-shadow 0.3s ease;
+}
+
+/* Normal button */
+#normallvl:hover,
+#normallvl.selected {
+  background-color: #d1d1a6;
+  transform: translateX(-50%) scale(1.3);
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.2s ease,
+    text-shadow 0.3s ease;
+}
+
+/* Hard button */
+#hardlvl:hover,
+#hardlvl.selected {
+  transform: scale(1.3);
+  background-color: #aa8d8d;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.2s ease,
+    text-shadow 0.3s ease;
+}
+
+#storyHouse {
+  position: absolute;
+  top: 220px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  min-height: 350px;
+  max-height: 600px;
+  background: rgba(95, 73, 84, 0.85);
+  border-radius: 18px;
+  box-shadow:
+    0 0 30px #6e4040,
+    0 0 60px #1c0e0e;
+  padding: 50px 60px;
+  font-size: 1.7rem;
+  font-family: "IM Fell DW Pica", serif;
+  color: #333;
+  z-index: 100;
+  text-align: left;
+  line-height: 2.1;
+  letter-spacing: 0.02em;
+  margin-top: 30px;
+  margin-bottom: 50px;
+  overflow-y: auto;
+}
+
+.storyHouse {
+  display: block;
+  position: absolute;
+  top: 220px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  min-height: 350px;
+  max-height: 600px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+  box-shadow:
+    0 0 30px #b6b6b6,
+    0 0 60px #e0e0e0;
+  padding: 50px 60px;
+  font-size: 1.7rem;
+  font-family: "IM Fell DW Pica", serif;
+  color: #333;
+  z-index: 100;
+  text-align: left;
+  line-height: 2.1;
+  letter-spacing: 0.02em;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  overflow-y: auto;
+}
+
+.storyHouse span.correct {
+  color: #4caf50;
+}
+.storyHouse span.incorrect {
+  color: #e53935;
+}
+.storyHouse span.active {
+  border-bottom: 2px solid #2196f3;
+}
+
+#startTypestory {
+  font-size: 18px;
+  padding: 10px 20px;
+  border: none;
+  background: #ffc0cb;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+#startTypestory:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ------------------------ /
+/ ------------------------ /
+/ ------------------------ /
+/ ------------------------ */
+
+#Account {
+  position: absolute;
+  top: 85%;
+  left: 80%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  font-size: 2rem;
+  text-align: center;
+  width: auto;
+  height: 30px;
+  padding: 24px 50px;
+  color: #ffffff;
+  font-family: "IM Fell DW Pica", serif;
+  z-index: 9999;
+  background-color: #9f9eb8; /* pinkish base */
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+
+  /* initial glow */
+  box-shadow:
+    0 0 1px #827ec1,
+    0 0 2px #bcb5b5,
+    0 0 3px #645295;
+
+  /* text-shadow: 
+        0 0 2px #c1c1c1,
+        0 0 4px #c0c0c0,
+        0 0 6px #dcdcdc,
+        0 0 8px #eee; */
+
+  /* copy transition from #startButton */
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.2s ease,
+    text-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+#Account:hover {
+  color: rgb(182, 117, 117);
+  transform: translate(-50%, -50%) scale(1.05); /* pop effect */
+  background-color: #171717; /* dark hover */
+
+  /* bigger glow but smooth now */
+  box-shadow:
+    0 0 3px #9f9d9d,
+    0 0 6px #10100d,
+    0 0 9px #53514b,
+    0 0 12px #000,
+    0 0 15px #000;
+
+  text-shadow:
+    0 0 1px #d61500,
+    0 0 2px #b53b2d,
+    0 0 3px #b3675f,
+    0 0 5px #b3675f,
+    0 0 6px #ff0000,
+    0 0 8px #ff3b3b;
+
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.2s ease,
+    text-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+#Leaderboard {
+  display: block;
+  position: absolute;
+  top: 40%;
+  left: 20%;
+  transform: translateX(-50%);
+  width: 200px;
+  min-height: 300px;
+  max-height: 300px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+  box-shadow:
+    0 0 30px #b6b6b6,
+    0 0 60px #e0e0e0;
+  padding: 50px 60px;
+  font-size: 1.7rem;
+  font-family: "IM Fell DW Pica", serif;
+  color: #333;
+  z-index: 100;
+  text-align: left;
+  line-height: 2.1;
+  letter-spacing: 0.02em;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  overflow-y: auto;
+}
+
+#Accountboard {
+  display: block;
+  position: absolute;
+  top: 40%;
+  left: 80%;
+  transform: translateX(-50%);
+  width: 200px;
+  min-height: 300px;
+  max-height: 300px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+  box-shadow:
+    0 0 30px #b6b6b6,
+    0 0 60px #e0e0e0;
+  padding: 50px 60px;
+  font-size: 1.7rem;
+  font-family: "IM Fell DW Pica", serif;
+  color: #333;
+  z-index: 100;
+  text-align: left;
+  line-height: 2.1;
+  letter-spacing: 0.02em;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  overflow-y: auto;
+}
+
+/* ------------------------ /
+/ ------------------------ /
+/ ------------------------ /
+/ ------------------------ */
+
+/* uwu this is for scoreboard */
+
+/* container for scoreboard + button */
+.content1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 700px; /* adjust how far from top */
+  font-family: "IM Fell DW Pica", serif;
+}
+
+#startTypestory {
+  padding: 10px 20px;
+  font-size: 18px;
+  background-color: #6ebdad;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: 0.2s;
+}
+
+#startTypestory:hover {
+  background-color: #ffdd33;
+  transform: scale(1.05);
+}
+
+.result-details1 {
+  display: flex;
+  flex-direction: column; /* stack vertically so WPM shows below button */
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0; /* margin bottom to separate from progress bar */
+}
+
+.mistake1,
+.cpm1 {
+  display: none;
+}
+
+.progress-container {
+  width: 90%; /* responsive width */
+  max-width: 900px;
+  height: 12px;
+  background-color: #eee;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 10px; /* closer to WPM */
+  margin-bottom: 5px; /* Always keep space away from quiz */
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background-color: #4caf50;
+  border-radius: 6px;
+  transition: width 0.1s linear;
+}
